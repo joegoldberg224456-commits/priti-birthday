@@ -47,11 +47,15 @@ body {
 
 h1 {
     font-size: 29px;
-    margin-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    margin: 18px 0;
 }
 
 p {
-    font-size: 16px;
+    font-size: 17px;
     line-height: 1.7;
     margin-bottom: 20px;
 }
@@ -60,15 +64,15 @@ button {
     background: #d989a1;
     color: white;
     border: none;
-    padding: 13px 25px;
+    padding: 14px 25px;
     border-radius: 30px;
     font-size: 16px;
     cursor: pointer;
-    margin-top: 10px;
+    margin-top: 12px;
 }
 
-button:hover {
-    background: #c76e8b;
+button:active {
+    transform: scale(.96);
 }
 
 .photo {
@@ -78,9 +82,9 @@ button:hover {
     height: 280px;
     object-fit: cover;
     border: 9px solid white;
-    border-radius: 8px;
+    border-radius: 12px;
     box-shadow: 0 5px 20px #d9a5b4;
-    margin: 15px auto 22px;
+    margin: 20px auto 25px;
     transform: rotate(-2deg);
 }
 
@@ -119,7 +123,7 @@ button:hover {
     width: 13px;
     height: 19px;
     background: #ffb347;
-    border-radius: 50% 50% 40% 40%;
+    border-radius: 50%;
     top: -22px;
     left: -2px;
     box-shadow: 0 0 15px #ffae42;
@@ -175,7 +179,6 @@ button:hover {
     text-align: left;
     line-height: 1.9;
     box-shadow: 0 5px 20px #d9b7a455;
-    animation: appear .8s ease;
 }
 
 .letter p {
@@ -221,7 +224,7 @@ button:hover {
     }
 }
 
-@media (max-width: 380px) {
+@media(max-width:380px) {
     h1 {
         font-size: 25px;
     }
@@ -235,7 +238,7 @@ button:hover {
 
 <body>
 
-<!-- WELCOME SCREEN -->
+<!-- WELCOME -->
 
 <div class="card" id="welcome">
 
@@ -255,7 +258,7 @@ button:hover {
 
 </div>
 
-<!-- BIRTHDAY SCREEN -->
+<!-- BIRTHDAY -->
 
 <div class="card hidden" id="birthday">
 
@@ -264,7 +267,7 @@ button:hover {
     <h1>Happy Birthday, Didu!</h1>
 
     <img
-        src="priti.jpg"
+        src="./Priti.jpg"
         class="photo"
         alt="Didu"
     >
@@ -289,7 +292,7 @@ button:hover {
 
 </div>
 
-<!-- CAKE SCREEN -->
+<!-- CAKE -->
 
 <div class="card hidden" id="cakeScreen">
 
@@ -305,19 +308,9 @@ button:hover {
     <div class="cake-area">
 
         <div class="candles">
-
-            <div class="candle">
-                <div class="flame"></div>
-            </div>
-
-            <div class="candle">
-                <div class="flame"></div>
-            </div>
-
-            <div class="candle">
-                <div class="flame"></div>
-            </div>
-
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
         </div>
 
         <div class="cake-top"></div>
@@ -371,7 +364,7 @@ button:hover {
 
 </div>
 
-<!-- LETTER SCREEN -->
+<!-- LETTER -->
 
 <div class="card hidden" id="letterScreen">
 
