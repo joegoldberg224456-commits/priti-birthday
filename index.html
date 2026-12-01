@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Didu ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+min-height:100vh;
+background:#fff0f3;
+font-family:Georgia,serif;
+color:#704653;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+text-align:center;
+}
+
+.card{
+background:#fffaf7;
+width:100%;
+max-width:390px;
+padding:30px 22px;
+border-radius:25px;
+box-shadow:0 10px 35px #e9b9c755;
+border:1px solid #f7d9df;
+animation:appear .7s ease;
+}
+
+.hidden{display:none}
+
+.heart{
+font-size:42px;
+margin-bottom:15px;
+animation:float 2s infinite ease-in-out;
+}
+
+h1{font-size:29px;margin-bottom:15px}
+
+p{
+font-size:16px;
+line-height:1.7;
+margin-bottom:20px;
+}
+
+button{
+background:#d989a1;
+color:white;
+border:none;
+padding:13px 25px;
+border-radius:30px;
+font-size:16px;
+cursor:pointer;
+margin-top:10px;
+}
+
+button:hover{background:#c76e8b}
+
+.photo{
+width:100%;
+max-width:250px;
+height:280px;
+object-fit:cover;
+border:9px solid white;
+border-radius:8px;
+box-shadow:0 5px 20px #d9a5b4;
+margin:15px auto 22px;
+transform:rotate(-2deg);
+}
+
+.cake-area{
+margin:35px auto;
+height:190px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:flex-end;
+}
+
+.candles{display:flex;gap:18px;margin-bottom:-2px;z-index:2}
+
+.candle{
+width:9px;height:48px;
+background:repeating-linear-gradient(45deg,#fff 0px,#fff 6px,#f4a0ba 6px,#f4a0ba 12px);
+border-radius:4px;position:relative;
+}
+
+.flame{
+position:absolute;width:13px;height:19px;
+background:#ffb347;border-radius:50% 50% 40% 40%;
+top:-22px;left:-2px;
+box-shadow:0 0 15px #ffae42;
+animation:flicker .6s infinite alternate;
+}
+
+.flame.off{display:none}
+
+.cake-top{
+width:175px;height:48px;
+background:#ffc4d5;
+border-radius:50% 50% 12px 12px;
+}
+
+.cake-bottom{
+width:195px;height:55px;
+background:#e99ab3;
+border-radius:8px 8px 17px 17px;
+position:relative;
+}
+
+.cake-bottom:after{
+content:"♡  ♡  ♡";
+color:white;font-size:20px;
+position:absolute;top:13px;width:100%;
+}
+
+.cake-plate{
+width:225px;height:12px;
+background:#e8c4cb;border-radius:50%;
+}
+
+/* LETTER */
+
+.envelope{
+font-size:100px;
+margin:20px 0;
+cursor:pointer;
+animation:float 2s infinite;
+}
+
+.letter{
+background:#fff1e8;
+border:1px solid #efd4c7;
+border-radius:8px;
+padding:24px 20px;
+text-align:left;
+line-height:1.9;
+box-shadow:0 5px 20px #d9b7a455;
+animation:appear .8s ease;
+}
+
+.letter p{font-size:15px;margin:12px 0}
+
+.signature{
+text-align:right;
+font-style:italic;
+font-size:17px;
+margin-top:20px;
+}
+
+#finalMessage{display:none;margin-top:20px}
+
+@keyframes float{
+50%{transform:translateY(-10px)}
+}
+
+@keyframes appear{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes flicker{
+from{transform:scale(1) rotate(-5deg)}
+to{transform:scale(1.15) rotate(5deg)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME -->
+
+<div class="card" id="welcome">
+<div class="heart">🎀</div>
+<h1>Hey Didu!</h1>
+<p>
+Kuchu has prepared a little surprise
+just for you. There's something special
+waiting inside...
+</p>
+<button onclick="showBirthday()">Open Your Surprise 💗</button>
+</div>
+
+<!-- BIRTHDAY -->
+
+<div class="card hidden" id="birthday">
+<div class="heart">🎂</div>
+<h1>Happy Birthday, Didu!</h1>
+<img src="assets/priti.jpg" class="photo" alt="Didu">
+<p>
+Today is all about celebrating you!
+May your life always be filled with
+happiness, laughter, love and countless
+beautiful moments.
+</p>
+<p>You deserve all the wonderful things this world has to offer. 💗</p>
+<h2>Lots of Love! 🌷</h2>
+<button onclick="showCake()">One More Surprise ✨</button>
+</div>
+
+<!-- CAKE -->
+
+<div class="card hidden" id="cakeScreen">
+<div class="heart">🧁</div>
+<h1>A Cake Just For You!</h1>
+<p>Make a wish, Didu! ✨</p>
+
+<div class="cake-area">
+<div class="candles">
+<div class="candle"><div class="flame"></div></div>
+<div class="candle"><div class="flame"></div></div>
+<div class="candle"><div class="flame"></div></div>
+</div>
+<div class="cake-top"></div>
+<div class="cake-bottom"></div>
+<div class="cake-plate"></div>
+</div>
+
+<button id="blowButton" onclick="blowCandles()">Blow the Candles! 💨</button>
+
+<div id="finalMessage">
+<h1>Yayyy! ❤️</h1>
+<p>May every wish in your heart come true. Keep smiling, keep shining and always stay the wonderful person you are!</p>
+<h2>Happy Birthday, Didu! 🎀</h2>
+<button onclick="showLetter()">A Little Letter For You 💌</button>
+</div>
+</div>
+
+<!-- LETTER INTRO -->
+
+<div class="card hidden" id="letterIntro">
+<div class="heart">💌</div>
+<h1>Something From The Heart</h1>
+<p>
+Didu, there's something Kuchu wants
+to tell you...
+</p>
+<div class="envelope">✉️</div>
+<button onclick="openLetter()">Open My Letter 💗</button>
+</div>
+
+<!-- LETTER -->
+
+<div class="card hidden" id="letterScreen">
+<div class="heart">🌷</div>
+<h1>Dear Didu,</h1>
+
+<div class="letter">
+<p>
+On your special day, I just want to remind you how wonderful you are.
+</p>
+
+<p>
+May your days be filled with endless happiness, your dreams turn into reality, and your heart always find reasons to smile.
+</p>
+
+<p>
+Thank you for being such a special person. I hope this new chapter of your life brings you beautiful memories, exciting adventures and everything you've ever wished for.
+</p>
+
+<p>
+Never stop smiling, never stop shining, and always remember how special you are.
+</p>
+
+<p>
+You deserve nothing but the best, today and every day.
+</p>
+
+<div class="signature">
+With lots of love,<br>
+Kuchu ❤️
+</div>
+</div>
+
+<button onclick="showFinal()">One Last Surprise ✨</button>
+</div>
+
+<!-- FINAL -->
+
+<div class="card hidden" id="grandFinal">
+<div class="heart">💖</div>
+<h1>Happy Birthday, Didu!</h1>
+<p>
+May your world always be as beautiful
+as the happiness you bring to others.
+</p>
+<div style="font-size:55px;margin:25px">🎂🎀🌷</div>
+<h2>Stay Happy. Stay Magical.</h2>
+<p>Lots and lots of love! ❤️</p>
+</div>
+
+<script>
+function showScreen(id){
+document.querySelectorAll(".card").forEach(card=>{
+card.classList.add("hidden");
+});
+document.getElementById(id).classList.remove("hidden");
+}
+
+function showBirthday(){showScreen("birthday")}
+function showCake(){showScreen("cakeScreen")}
+
+function blowCandles(){
+document.querySelectorAll(".flame").forEach(flame=>{
+flame.classList.add("off");
+});
+document.getElementById("blowButton").style.display="none";
+document.getElementById("finalMessage").style.display="block";
+}
+
+function showLetter(){showScreen("letterIntro")}
+function openLetter(){showScreen("letterScreen")}
+function showFinal(){showScreen("grandFinal")}
+</script>
+
+</body>
+</html>
